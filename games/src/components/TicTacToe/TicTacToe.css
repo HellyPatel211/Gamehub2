@@ -1,0 +1,76 @@
+.ttt-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  padding: 30px;
+  background: linear-gradient(135deg, #1b1b1b, #2c2c2c);
+  border-radius: 20px;
+  box-shadow: 0 0 20px rgba(0, 195, 255, 0.3);
+  min-height: 80vh;
+}
+
+.ttt-title {
+  font-size: 2.5rem;
+  color: #00c3ff;
+  margin-bottom: 20px;
+  text-shadow: 0 0 8px #00c3ff;
+}
+
+.ttt-score {
+  font-size: 1.3rem;
+  margin-bottom: 20px;
+}
+
+.ttt-board {
+  display: grid;
+  grid-template-columns: repeat(3, 100px);
+  grid-gap: 10px;
+}
+
+.ttt-cell {
+  width: 100px;
+  height: 100px;
+  background-color: #2d2d2d;
+  border: 2px solid #00c3ff;
+  border-radius: 12px;
+  font-size: 2rem;
+  color: white;
+  cursor: pointer;
+  transition: all 0.3s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ttt-cell:hover {
+  background-color: #00c3ff;
+  color: black;
+  transform: scale(1.1);
+}
+
+.ttt-cell.filled {
+  cursor: not-allowed;
+}
+
+.ttt-result {
+  margin-top: 30px;
+  text-align: center;
+}
+
+.ttt-reset-btn {
+  margin-top: 15px;
+  padding: 10px 20px;
+  border: none;
+  border-radius: 10px;
+  background-color: #00c3ff;
+  color: #000;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.ttt-reset-btn:hover {
+  background-color: #00ffb3;
+}

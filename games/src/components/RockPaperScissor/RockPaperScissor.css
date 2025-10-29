@@ -1,0 +1,84 @@
+.rps-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  text-align: center;
+  padding: 30px;
+  background: linear-gradient(135deg, #1c1c1c, #2e2e2e);
+  border-radius: 20px;
+  box-shadow: 0 0 20px rgba(255, 255, 255, 0.2);
+  min-height: 80vh;
+}
+
+.rps-title {
+  font-size: 2.5rem;
+  margin-bottom: 20px;
+  color: #00c3ff;
+  letter-spacing: 1px;
+}
+
+.rps-score {
+  margin-bottom: 20px;
+  font-size: 1.3rem;
+}
+
+.rps-choices {
+  display: flex;
+  gap: 20px;
+  margin: 20px 0;
+}
+
+.rps-btn {
+  background: #2d2d2d;
+  border: 2px solid #00c3ff;
+  border-radius: 12px;
+  padding: 12px 20px;
+  color: white;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: 0.3s;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.rps-btn:hover {
+  transform: scale(1.1);
+  background: #00c3ff;
+  color: black;
+}
+
+.rps-icon {
+  width: 100px;
+  height: 100px;
+  margin-bottom: 8px;
+}
+
+.rps-results {
+  margin-top: 30px;
+}
+
+.rps-result {
+  font-size: 1.8rem;
+  font-weight: bold;
+  margin-top: 10px;
+  color: #ffea00;
+}
+
+.rps-reset-btn {
+  margin-top: 25px;
+  padding: 10px 20px;
+  font-size: 1rem;
+  border-radius: 10px;
+  background-color: #00c3ff;
+  border: none;
+  cursor: pointer;
+  color: #000;
+  transition: 0.3s;
+}
+
+.rps-reset-btn:hover {
+  background-color: #00ffb3;
+}

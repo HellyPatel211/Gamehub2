@@ -1,0 +1,428 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+.game-container {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  min-height: 100%;
+  padding: 20px;
+  position: relative;
+  background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+}
+
+/* Title */
+.snake-title {
+  font-size: 2.5rem;
+  font-weight: bold;
+  color: #fff;
+  text-transform: uppercase;
+  letter-spacing: 4px;
+  margin-bottom: 20px;
+  text-shadow: 
+    2px 2px 0 #10b981,
+    4px 4px 0 #059669;
+  animation: titleFloat 3s ease-in-out infinite;
+}
+
+@keyframes titleFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-5px); }
+}
+
+/* Game Board Container */
+.board-wrapper {
+  position: relative;
+  padding: 15px;
+  background: rgba(255, 255, 255, 0.02);
+  border-radius: 12px;
+  border: 1px solid rgba(16, 185, 129, 0.2);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+}
+
+/* Game Board */
+.board {
+  display: grid;
+  width: 800px;
+  height: 600px;
+  background: #1a1a2e;
+  border: 2px solid #10b981;
+  border-radius: 8px;
+  grid-template-columns: repeat(32, 25px);
+  grid-template-rows: repeat(24, 25px);
+  box-shadow: inset 0 0 20px rgba(0, 0, 0, 0.3);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Grid Pattern Overlay */
+.board::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image: 
+    linear-gradient(rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+  background-size: 25px 25px;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Grid Cells */
+.grid-cell {
+  width: 25px;
+  height: 25px;
+  position: relative;
+  z-index: 1;
+  transition: all 0.1s ease;
+}
+
+/* Snake Body */
+.snake {
+  background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+  border-radius: 4px;
+  box-shadow: 
+    0 0 8px rgba(16, 185, 129, 0.5),
+    inset 0 0 4px rgba(255, 255, 255, 0.2);
+  animation: snakeGlow 1.5s ease-in-out infinite;
+}
+
+@keyframes snakeGlow {
+  0%, 100% { 
+    box-shadow: 
+      0 0 8px rgba(16, 185, 129, 0.5),
+      inset 0 0 4px rgba(255, 255, 255, 0.2);
+  }
+  50% { 
+    box-shadow: 
+      0 0 12px rgba(16, 185, 129, 0.8),
+      inset 0 0 6px rgba(255, 255, 255, 0.3);
+  }
+}
+
+/* Snake Head */
+.head {
+  background: linear-gradient(135deg, #34d399 0%, #10b981 100%);
+  border-radius: 50%;
+  box-shadow: 
+    0 0 12px rgba(16, 185, 129, 0.8),
+    0 0 20px rgba(16, 185, 129, 0.4),
+    inset 0 0 8px rgba(255, 255, 255, 0.3);
+  border: 2px solid rgba(255, 255, 255, 0.4);
+  animation: headPulse 0.8s ease-in-out infinite;
+  transform: scale(1.1);
+  z-index: 2;
+}
+
+@keyframes headPulse {
+  0%, 100% { transform: scale(1.1); }
+  50% { transform: scale(1.15); }
+}
+
+/* Food */
+.food {
+  background: linear-gradient(135deg, #f59e0b 0%, #ef4444 100%);
+  border-radius: 50%;
+  box-shadow: 
+    0 0 15px rgba(239, 68, 68, 0.8),
+    0 0 25px rgba(239, 68, 68, 0.4),
+    inset 0 0 8px rgba(255, 255, 255, 0.3);
+  animation: foodBounce 0.6s ease-in-out infinite;
+  transform: scale(0.9);
+  position: relative;
+}
+
+.food::before {
+  content: '🍎';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 18px;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.3));
+}
+
+@keyframes foodBounce {
+  0%, 100% { transform: scale(0.9); }
+  50% { transform: scale(1); }
+}
+
+/* Game Over Overlay */
+.gameOver-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  backdrop-filter: blur(8px);
+  background: rgba(0, 0, 0, 0.7);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+  animation: fadeIn 0.3s ease-out;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* Game Over Modal */
+.gameOver {
+  background: linear-gradient(135deg, rgba(30, 41, 59, 0.98) 0%, rgba(15, 23, 42, 0.98) 100%);
+  backdrop-filter: blur(20px);
+  padding: 50px 60px;
+  border-radius: 24px;
+  border: 2px solid rgba(16, 185, 129, 0.5);
+  box-shadow: 
+    0 25px 80px rgba(0, 0, 0, 0.6),
+    0 0 0 1px rgba(16, 185, 129, 0.2),
+    inset 0 0 40px rgba(16, 185, 129, 0.05);
+  text-align: center;
+  animation: modalSlideIn 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  min-width: 350px;
+}
+
+@keyframes modalSlideIn {
+  from {
+    opacity: 0;
+    transform: scale(0.8) translateY(-30px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.gameOver h2 {
+  font-size: 2.5em;
+  color: #fff;
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  margin-bottom: 20px;
+  text-shadow: 
+    2px 2px 0 #ef4444,
+    4px 4px 0 #dc2626;
+}
+
+.gameOver p {
+  font-size: 1.8em;
+  color: #10b981;
+  font-weight: bold;
+  margin-bottom: 30px;
+  text-shadow: 0 0 10px rgba(16, 185, 129, 0.5);
+}
+
+/* Play Again Button */
+.gameOver button {
+  padding: 15px 40px;
+  font-size: 1.2em;
+  font-weight: bold;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color: #fff;
+  background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  border-radius: 12px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 
+    0 8px 24px rgba(16, 185, 129, 0.4),
+    inset 0 0 20px rgba(255, 255, 255, 0.1);
+  font-family: 'Courier New', monospace;
+  position: relative;
+  overflow: hidden;
+}
+
+.gameOver button::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+  transition: left 0.5s;
+}
+
+.gameOver button:hover::before {
+  left: 100%;
+}
+
+.gameOver button:hover {
+  background: linear-gradient(135deg, #059669 0%, #047857 100%);
+  box-shadow: 
+    0 12px 32px rgba(16, 185, 129, 0.6),
+    inset 0 0 30px rgba(255, 255, 255, 0.2);
+  transform: translateY(-3px);
+  border-color: #10b981;
+}
+
+.gameOver button:active {
+  transform: translateY(-1px);
+  box-shadow: 
+    0 6px 16px rgba(16, 185, 129, 0.4),
+    inset 0 0 20px rgba(255, 255, 255, 0.1);
+}
+
+/* Instructions */
+.instructions {
+  margin-top: 25px;
+  padding: 20px 30px;
+  background: rgba(16, 185, 129, 0.1);
+  border-radius: 12px;
+  border: 1px solid rgba(16, 185, 129, 0.2);
+}
+
+.instructions h3 {
+  font-size: 1.2em;
+  color: #10b981;
+  margin-bottom: 12px;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+
+.instructions p {
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 0.95em;
+  line-height: 1.6;
+}
+
+.instructions span {
+  display: inline-block;
+  padding: 4px 10px;
+  background: rgba(16, 185, 129, 0.2);
+  border-radius: 6px;
+  border: 1px solid rgba(16, 185, 129, 0.3);
+  font-weight: bold;
+  color: #10b981;
+  margin: 0 4px;
+  font-family: monospace;
+}
+
+/* Responsive Design */
+@media (max-width: 900px) {
+  .board {
+    width: 640px;
+    height: 480px;
+    grid-template-columns: repeat(32, 20px);
+    grid-template-rows: repeat(24, 20px);
+  }
+
+  .grid-cell {
+    width: 20px;
+    height: 20px;
+  }
+
+  .board::before {
+    background-size: 20px 20px;
+  }
+
+  .snake-title {
+    font-size: 2rem;
+  }
+
+  .food::before {
+    font-size: 14px;
+  }
+}
+
+@media (max-width: 700px) {
+  .game-container {
+    padding: 10px;
+  }
+
+  .board {
+    width: 480px;
+    height: 360px;
+    grid-template-columns: repeat(32, 15px);
+    grid-template-rows: repeat(24, 15px);
+  }
+
+  .grid-cell {
+    width: 15px;
+    height: 15px;
+  }
+
+  .board::before {
+    background-size: 15px 15px;
+  }
+
+  .snake-title {
+    font-size: 1.5rem;
+    margin-bottom: 15px;
+  }
+
+  .board-wrapper {
+    padding: 15px;
+  }
+
+  .gameOver {
+    padding: 30px 40px;
+    min-width: 280px;
+  }
+
+  .gameOver h2 {
+    font-size: 2em;
+  }
+
+  .gameOver p {
+    font-size: 1.5em;
+  }
+
+  .gameOver button {
+    padding: 12px 30px;
+    font-size: 1em;
+  }
+
+  .food::before {
+    font-size: 11px;
+  }
+}
+
+@media (max-width: 520px) {
+  .board {
+    width: 320px;
+    height: 240px;
+    grid-template-columns: repeat(32, 10px);
+    grid-template-rows: repeat(24, 10px);
+  }
+
+  .grid-cell {
+    width: 10px;
+    height: 10px;
+  }
+
+  .board::before {
+    background-size: 10px 10px;
+  }
+
+  .snake-title {
+    font-size: 1.2rem;
+  }
+
+  .gameOver {
+    padding: 25px 30px;
+    min-width: 250px;
+  }
+
+  .gameOver h2 {
+    font-size: 1.5em;
+  }
+
+  .gameOver p {
+    font-size: 1.2em;
+  }
+
+  .food::before {
+    font-size: 8px;
+  }
+}

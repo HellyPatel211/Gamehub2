@@ -1,0 +1,425 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+.memory-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 100%;
+    background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+    padding: 30px 20px;
+    font-family: 'Courier New', monospace;
+}
+
+/* Title */
+.memory-container h2 {
+    font-size: 2.5rem;
+    font-weight: bold;
+    color: #fff;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    margin-bottom: 25px;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+/* Controls Panel */
+.controls {
+    display: flex;
+    gap: 15px;
+    align-items: center;
+    margin-bottom: 25px;
+    font-size: 1em;
+    flex-wrap: wrap;
+    justify-content: center;
+    background: rgba(168, 85, 247, 0.1);
+    padding: 15px 25px;
+    border-radius: 15px;
+    border: 2px solid rgba(168, 85, 247, 0.3);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+}
+
+.controls > div {
+    color: #fff;
+    font-weight: 600;
+    padding: 8px 15px;
+    background: rgba(168, 85, 247, 0.15);
+    border-radius: 8px;
+    border: 1px solid rgba(168, 85, 247, 0.3);
+    white-space: nowrap;
+}
+
+.controls button {
+    padding: 10px 25px;
+    background: #a855f7;
+    color: white;
+    border: 2px solid #a855f7;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 1em;
+    font-weight: bold;
+    font-family: 'Courier New', monospace;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 12px rgba(168, 85, 247, 0.3);
+}
+
+.controls button:hover {
+    background: #9333ea;
+    border-color: #9333ea;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(168, 85, 247, 0.4);
+}
+
+.controls button:active {
+    transform: translateY(0);
+    box-shadow: 0 2px 8px rgba(168, 85, 247, 0.3);
+}
+
+/* Memory Grid */
+.memory-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 110px);
+    grid-auto-rows: 110px;
+    gap: 18px;
+    justify-content: center;
+    align-content: center;
+    margin-top: 20px;
+    padding: 25px;
+    background: rgba(255, 255, 255, 0.03);
+    border-radius: 20px;
+    border: 2px solid rgba(168, 85, 247, 0.2);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+}
+
+/* Card */
+.mcard {
+    width: 110px;
+    height: 110px;
+    perspective: 1000px;
+    border: none;
+    padding: 0;
+    background: transparent;
+    cursor: pointer;
+    position: relative;
+}
+
+.mcard:disabled {
+    cursor: default;
+}
+
+.mcard-inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transform-style: preserve-3d;
+    transition: transform 0.5s cubic-bezier(0.4, 0.0, 0.2, 1);
+    border-radius: 12px;
+}
+
+.mcard.flipped .mcard-inner {
+    transform: rotateY(180deg);
+}
+
+.mcard-front,
+.mcard-back {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    backface-visibility: hidden;
+    border-radius: 12px;
+    font-size: 50px;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+}
+
+/* Back - face-down */
+.mcard-back {
+    background: linear-gradient(135deg, #a855f7 0%, #7c3aed 100%);
+    color: white;
+    border: 3px solid rgba(255, 255, 255, 0.2);
+    position: relative;
+    overflow: hidden;
+}
+
+.mcard-back::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: linear-gradient(
+        45deg,
+        transparent,
+        rgba(255, 255, 255, 0.1),
+        transparent
+    );
+    transform: rotate(45deg);
+    animation: cardShine 3s infinite;
+}
+
+@keyframes cardShine {
+    0% { transform: translateX(-100%) rotate(45deg); }
+    100% { transform: translateX(100%) rotate(45deg); }
+}
+
+.mcard:not(.flipped):not(.matched):hover .mcard-back {
+    background: linear-gradient(135deg, #9333ea 0%, #6b21a8 100%);
+    transform: scale(1.05);
+    box-shadow: 0 8px 24px rgba(168, 85, 247, 0.4);
+}
+
+/* Front - face-up */
+.mcard-front {
+    background: linear-gradient(135deg, #ffffff 0%, #f3f4f6 100%);
+    transform: rotateY(180deg);
+    color: #000;
+    border: 3px solid rgba(168, 85, 247, 0.3);
+    font-size: 55px;
+}
+
+/* Matched Cards */
+.mcard.matched .mcard-inner {
+    transform: rotateY(180deg);
+    animation: matchPulse 0.5s ease-out;
+}
+
+.mcard.matched .mcard-front {
+    background: linear-gradient(135deg, #34d399 0%, #10b981 100%);
+    border-color: #10b981;
+    box-shadow: 
+        0 6px 20px rgba(16, 185, 129, 0.4),
+        0 0 30px rgba(16, 185, 129, 0.3);
+}
+
+@keyframes matchPulse {
+    0% { transform: rotateY(180deg) scale(1); }
+    50% { transform: rotateY(180deg) scale(1.1); }
+    100% { transform: rotateY(180deg) scale(1); }
+}
+
+/* Popup Overlay */
+.popup-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.8);
+    backdrop-filter: blur(5px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+    animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+/* Popup */
+.popup {
+    background: linear-gradient(135deg, rgba(30, 41, 59, 0.98) 0%, rgba(15, 23, 42, 0.98) 100%);
+    backdrop-filter: blur(20px);
+    padding: 40px 50px;
+    border-radius: 20px;
+    text-align: center;
+    border: 2px solid rgba(168, 85, 247, 0.4);
+    box-shadow: 
+        0 25px 80px rgba(0, 0, 0, 0.6),
+        0 0 0 1px rgba(168, 85, 247, 0.2),
+        inset 0 0 40px rgba(168, 85, 247, 0.05);
+    animation: popupSlideIn 0.4s ease-out;
+    min-width: 350px;
+}
+
+@keyframes popupSlideIn {
+    from {
+        opacity: 0;
+        transform: translateY(-30px) scale(0.9);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.popup h3 {
+    font-size: 2.2em;
+    margin-bottom: 20px;
+    color: #fff;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+.popup p {
+    font-size: 1.3em;
+    margin: 10px 0;
+    color: #a855f7;
+    font-weight: 600;
+}
+
+.popup p:first-of-type {
+    font-size: 1.6em;
+    color: #34d399;
+    margin-bottom: 15px;
+}
+
+.popup button {
+    margin-top: 25px;
+    background: #a855f7;
+    color: white;
+    border: 2px solid #a855f7;
+    padding: 14px 35px;
+    border-radius: 12px;
+    cursor: pointer;
+    font-size: 1.2em;
+    font-weight: bold;
+    font-family: 'Courier New', monospace;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    transition: all 0.3s ease;
+    box-shadow: 0 6px 16px rgba(168, 85, 247, 0.3);
+}
+
+.popup button:hover {
+    background: #9333ea;
+    border-color: #9333ea;
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(168, 85, 247, 0.4);
+}
+
+.popup button:active {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(168, 85, 247, 0.3);
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .memory-container h2 {
+        font-size: 2rem;
+    }
+
+    .memory-grid {
+        grid-template-columns: repeat(4, 90px);
+        grid-auto-rows: 90px;
+        gap: 15px;
+        padding: 20px;
+    }
+
+    .mcard {
+        width: 90px;
+        height: 90px;
+    }
+
+    .mcard-front,
+    .mcard-back {
+        font-size: 40px;
+    }
+
+    .controls {
+        font-size: 0.9em;
+        gap: 10px;
+        padding: 12px 20px;
+    }
+
+    .controls > div {
+        padding: 6px 12px;
+    }
+
+    .controls button {
+        padding: 8px 20px;
+        font-size: 0.9em;
+    }
+}
+
+@media (max-width: 520px) {
+    .memory-container {
+        padding: 20px 10px;
+    }
+
+    .memory-container h2 {
+        font-size: 1.6rem;
+        margin-bottom: 20px;
+    }
+
+    .memory-grid {
+        grid-template-columns: repeat(4, 70px);
+        grid-auto-rows: 70px;
+        gap: 12px;
+        padding: 15px;
+    }
+
+    .mcard {
+        width: 70px;
+        height: 70px;
+    }
+
+    .mcard-front,
+    .mcard-back {
+        font-size: 32px;
+        border-width: 2px;
+    }
+
+    .controls {
+        font-size: 0.8em;
+        gap: 8px;
+        padding: 10px 15px;
+    }
+
+    .controls > div {
+        padding: 5px 10px;
+        font-size: 0.85em;
+    }
+
+    .controls button {
+        padding: 7px 15px;
+        font-size: 0.85em;
+    }
+
+    .popup {
+        padding: 30px 35px;
+        min-width: 280px;
+    }
+
+    .popup h3 {
+        font-size: 1.8em;
+    }
+
+    .popup p {
+        font-size: 1.1em;
+    }
+
+    .popup p:first-of-type {
+        font-size: 1.4em;
+    }
+
+    .popup button {
+        padding: 12px 28px;
+        font-size: 1em;
+    }
+}
+
+@media (max-width: 380px) {
+    .memory-grid {
+        grid-template-columns: repeat(4, 60px);
+        grid-auto-rows: 60px;
+        gap: 10px;
+    }
+
+    .mcard {
+        width: 60px;
+        height: 60px;
+    }
+
+    .mcard-front,
+    .mcard-back {
+        font-size: 28px;
+    }
+}

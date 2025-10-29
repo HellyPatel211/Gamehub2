@@ -1,0 +1,67 @@
+.reaction-container {
+  text-align: center;
+  font-family: 'Poppins', sans-serif;
+  margin-top: 30px;
+  color: #fff;
+}
+
+.reaction-title {
+  font-size: 2rem;
+  color: #00ffb0;
+  margin-bottom: 20px;
+}
+
+.reaction-box {
+  width: 400px;
+  height: 200px;
+  margin: 0 auto;
+  border-radius: 20px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transition: background-color 0.3s ease;
+  font-size: 1.3rem;
+  font-weight: 500;
+  cursor: pointer;
+  box-shadow: 0 0 20px rgba(0, 255, 176, 0.4);
+}
+
+.reaction-box.red {
+  background-color: #ff4d4d;
+}
+
+.reaction-box.green {
+  background-color: #4dff91;
+  color: #111;
+}
+
+.reaction-box.gray {
+  background-color: #555;
+}
+
+.reaction-stats {
+  margin-top: 15px;
+  font-size: 1.1rem;
+}
+
+.reaction-buttons {
+  margin-top: 20px;
+}
+
+.reaction-buttons button {
+  margin: 0 10px;
+  padding: 10px 20px;
+  font-size: 1rem;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: transform 0.2s ease, background-color 0.3s ease;
+  background-color: #00ffb0;
+  color: #111;
+  font-weight: 600;
+}
+
+.reaction-buttons button:hover {
+  background-color: #00e0a0;
+  transform: scale(1.05);
+}
