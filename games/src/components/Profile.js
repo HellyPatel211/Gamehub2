@@ -6,26 +6,50 @@ export default function Profile() {
   const [user, setUser] = useState(null);
   const [scores, setScores] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
+  
 
   useEffect(() => {
     const token = localStorage.getItem("token");
-    if (token) {
-      try {
-        const decoded = jwtDecode(token);
-        setUser(decoded);
-        fetchUserStats(decoded.id || decoded.userId);
-      } catch (err) {
-        console.error("Invalid token:", err);
-        setLoading(false);
-      }
-    } else {
+    if (!token) {
+      setLoading(false);
+      setError("You are not logged in.");
+      return;
+    }
+
+    try {
+      const decoded = jwtDecode(token);
+      fetchUserData(decoded.id || decoded.userId, token);
+      fetchUserStats(decoded.id || decoded.userId, token);
+    } catch (err) {
+      console.error("Invalid token:", err);
+      setError("Invalid or expired login session.");
       setLoading(false);
     }
   }, []);
 
-  const fetchUserStats = async (userId) => {
+  // ✅ Fetch user details from backend
+  const fetchUserData = async (userId, token) => {
     try {
-      const res = await fetch(`http://localhost:5000/api/scores/user/${userId}`);
+      const res = await fetch(`http://localhost:5000/api/users/${userId}`, {
+        headers: { Authorization: `Bearer ${token}` },
+      });
+      if (!res.ok) throw new Error("Failed to fetch user details");
+      const data = await res.json();
+      setUser(data);
+    } catch (err) {
+      console.error("User fetch error:", err);
+      setError("Unable to fetch profile info.");
+    }
+  };
+
+  // ✅ Fetch user scores from backend
+  const fetchUserStats = async (userId, token) => {
+    try {
+      const res = await fetch(`http://localhost:5000/api/scores/user/${userId}`, {
+        headers: { Authorization: `Bearer ${token}` },
+      });
+      if (!res.ok) throw new Error("Failed to fetch scores");
       const data = await res.json();
       setScores(data);
     } catch (err) {
@@ -36,7 +60,7 @@ export default function Profile() {
   };
 
   if (loading) return <p className="profile-loading">Loading your profile...</p>;
-  if (!user) return <p className="profile-error">You are not logged in.</p>;
+  if (error) return <p className="profile-error">{error}</p>;
 
   const totalGames = scores.length;
   const totalScore = scores.reduce((sum, s) => sum + (s.score || 0), 0);
@@ -45,8 +69,8 @@ export default function Profile() {
   return (
     <div className="profile-container">
       <div className="profile-card">
-        <h2>👤 {user.username || "Player"}</h2>
-        <p>Email: {user.email || "N/A"}</p>
+        <h2>👤 {user?.username || "Player"}</h2>
+        <p>Email: {user?.email || "N/A"}</p>
         <hr />
         <div className="stats">
           <div className="stat-box">

@@ -157,7 +157,7 @@ export default function Snake_Game({ onGameOver }) {
         </div>
       </div>
 
-      {!gameStarted && !gameOver && (
+      {/* {!gameStarted && !gameOver && (
         <div className='instructions'>
           <h3>🎮 How to Play</h3>
           <p>
@@ -167,7 +167,7 @@ export default function Snake_Game({ onGameOver }) {
             Press any arrow key to start!
           </p>
         </div>
-      )}
+      )} */}
 
       {gameOver && (
         <div className='gameOver-overlay'>

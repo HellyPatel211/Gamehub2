@@ -36,5 +36,22 @@ router.get("/user/:userId/game/:gameId", async(req, res) => {
         res.status(500).json({ message: err.message });
     }
 });
+//get all scores for a user
+router.get("/user/:userId", async (req, res) => {
+  try {
+    const { userId } = req.params;
+    const userScores = await Score.find({ userId }).populate("gameId", "name");
 
+    const formatted = userScores.map((s) => ({
+      gameName: s.gameId?.name || "Unknown Game",
+      score: s.score,
+      updatedAt: s.updatedAt,
+    }));
+
+    res.json(formatted);
+  } catch (err) {
+    console.error("Error fetching user scores:", err);
+    res.status(500).json({ message: err.message });
+  }
+});
 export default router;

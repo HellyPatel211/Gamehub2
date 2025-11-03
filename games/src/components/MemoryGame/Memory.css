@@ -136,6 +136,8 @@
     border-radius: 12px;
     font-size: 50px;
     box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+    width: 100%;
+    height: 100%;
 }
 
 /* Back - face-down */
@@ -171,7 +173,7 @@
 
 .mcard:not(.flipped):not(.matched):hover .mcard-back {
     background: linear-gradient(135deg, #9333ea 0%, #6b21a8 100%);
-    transform: scale(1.05);
+    /* transform: scale(1.05); /* change here */
     box-shadow: 0 8px 24px rgba(168, 85, 247, 0.4);
 }
 

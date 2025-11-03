@@ -6,6 +6,7 @@
   color: #f4f4f4;
   background: #121212;
   min-height: 100vh;
+  min-width:100vw;
 }
 
 .profile-card {

@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 
 const FlappyBird = ({ onGameOver, userHighScore = 0 }) => {
-  const [birdY, setBirdY] = useState(250);
+  const [birdY, setBirdY] = useState(300);
   const [birdVelocity, setBirdVelocity] = useState(0);
   const [pipes, setPipes] = useState([]);
   const [score, setScore] = useState(0);
@@ -13,11 +13,11 @@ const FlappyBird = ({ onGameOver, userHighScore = 0 }) => {
 
   const GRAVITY = 0.6;
   const JUMP_STRENGTH = -10;
-  const PIPE_WIDTH = 60;
-  const PIPE_GAP = 180;
-  const BIRD_SIZE = 40;
+  const PIPE_WIDTH = 80;
+  const PIPE_GAP = 200;
+  const BIRD_SIZE = 45;
   const GAME_HEIGHT = 600;
-  const GAME_WIDTH = 400;
+  const GAME_WIDTH = 1000;
 
   // Main game loop
   useEffect(() => {
@@ -34,7 +34,7 @@ const FlappyBird = ({ onGameOver, userHighScore = 0 }) => {
         const newY = y + birdVelocity;
         
         // Check ceiling and floor collision
-        if (newY <= 0 || newY >= GAME_HEIGHT - BIRD_SIZE - 64) {
+        if (newY <= 0 || newY >= GAME_HEIGHT - BIRD_SIZE - 80) {
           endGame();
           return y;
         }
@@ -45,19 +45,19 @@ const FlappyBird = ({ onGameOver, userHighScore = 0 }) => {
       // Update pipes
       setPipes(prevPipes => {
         const updatedPipes = prevPipes
-          .map(pipe => ({ ...pipe, x: pipe.x - 3 }))
+          .map(pipe => ({ ...pipe, x: pipe.x - 4 }))
           .filter(pipe => pipe.x > -PIPE_WIDTH);
 
         // Check collision and score
         updatedPipes.forEach(pipe => {
-          if (!pipe.passed && pipe.x + PIPE_WIDTH < 50) {
+          if (!pipe.passed && pipe.x + PIPE_WIDTH < 100) {
             pipe.passed = true;
             setScore(s => s + 1);
           }
 
           // Collision detection
-          const birdLeft = 50;
-          const birdRight = 50 + BIRD_SIZE;
+          const birdLeft = 100;
+          const birdRight = 100 + BIRD_SIZE;
           const birdTop = birdY;
           const birdBottom = birdY + BIRD_SIZE;
           
@@ -90,12 +90,11 @@ const FlappyBird = ({ onGameOver, userHighScore = 0 }) => {
   }, [gameStarted, gameOver]);
 
   const addPipe = () => {
-    const height = Math.random() * (GAME_HEIGHT - PIPE_GAP - 200) + 50;
+    const height = Math.random() * (GAME_HEIGHT - PIPE_GAP - 240) + 80;
     setPipes(prev => [...prev, { x: GAME_WIDTH, height, passed: false }]);
   };
 
   const jump = () => {
-
     if (!gameStarted) {
       setGameStarted(true);
       return;
@@ -114,11 +113,10 @@ const FlappyBird = ({ onGameOver, userHighScore = 0 }) => {
     if (onGameOver){
       onGameOver(score);
     }
-    
   };
 
   const resetGame = () => {
-    setBirdY(250);
+    setBirdY(300);
     setBirdVelocity(0);
     setPipes([]);
     setScore(0);
@@ -139,11 +137,11 @@ const FlappyBird = ({ onGameOver, userHighScore = 0 }) => {
     gameArea: {
       position: 'relative',
       background: 'linear-gradient(to bottom, #7dd3fc, #bae6fd)',
-      borderRadius: '8px',
+      borderRadius: '12px',
       boxShadow: '0 25px 50px -12px rgba(0, 0, 0, 0.5)',
       cursor: 'pointer',
       overflow: 'hidden',
-      border: '4px solid #d97706',
+      border: '6px solid #d97706',
       width: `${GAME_WIDTH}px`,
       height: `${GAME_HEIGHT}px`
     },
@@ -156,7 +154,7 @@ const FlappyBird = ({ onGameOver, userHighScore = 0 }) => {
     },
     bird: {
       position: 'absolute',
-      left: '50px',
+      left: '100px',
       width: `${BIRD_SIZE}px`,
       height: `${BIRD_SIZE}px`,
       transition: 'transform 0.1s'
@@ -167,43 +165,43 @@ const FlappyBird = ({ onGameOver, userHighScore = 0 }) => {
       height: '100%',
       backgroundColor: '#facc15',
       borderRadius: '50%',
-      border: '2px solid #ca8a04'
+      border: '3px solid #ca8a04'
     },
     birdEye: {
       position: 'absolute',
-      top: '8px',
-      right: '8px',
-      width: '12px',
-      height: '12px',
+      top: '10px',
+      right: '10px',
+      width: '14px',
+      height: '14px',
       backgroundColor: 'white',
       borderRadius: '50%',
-      border: '1px solid #1f2937'
+      border: '2px solid #1f2937'
     },
     birdPupil: {
       position: 'absolute',
       top: '4px',
       right: '2px',
-      width: '6px',
-      height: '6px',
+      width: '7px',
+      height: '7px',
       backgroundColor: 'black',
       borderRadius: '50%'
     },
     birdBeak: {
       position: 'absolute',
-      top: '16px',
-      right: '-8px',
+      top: '18px',
+      right: '-10px',
       width: '0',
       height: '0',
-      borderTop: '4px solid transparent',
-      borderBottom: '4px solid transparent',
-      borderLeft: '12px solid #f97316'
+      borderTop: '5px solid transparent',
+      borderBottom: '5px solid transparent',
+      borderLeft: '14px solid #f97316'
     },
     birdWing: {
       position: 'absolute',
-      top: '20px',
-      left: '4px',
-      width: '16px',
-      height: '12px',
+      top: '22px',
+      left: '5px',
+      width: '18px',
+      height: '14px',
       backgroundColor: '#eab308',
       borderRadius: '50%',
       transform: 'rotate(-45deg)'
@@ -212,21 +210,21 @@ const FlappyBird = ({ onGameOver, userHighScore = 0 }) => {
       position: 'absolute',
       width: `${PIPE_WIDTH}px`,
       background: 'linear-gradient(to right, #16a34a, #22c55e)',
-      border: '4px solid #15803d'
+      border: '5px solid #15803d'
     },
     pipeTop: {
-      borderBottomLeftRadius: '8px',
-      borderBottomRightRadius: '8px'
+      borderBottomLeftRadius: '10px',
+      borderBottomRightRadius: '10px'
     },
     pipeBottom: {
-      borderTopLeftRadius: '8px',
-      borderTopRightRadius: '8px'
+      borderTopLeftRadius: '10px',
+      borderTopRightRadius: '10px'
     },
     pipeCap: {
       position: 'absolute',
       left: '0',
       right: '0',
-      height: '32px',
+      height: '40px',
       backgroundColor: '#16a34a'
     },
     ground: {
@@ -234,9 +232,9 @@ const FlappyBird = ({ onGameOver, userHighScore = 0 }) => {
       bottom: '0',
       left: '0',
       right: '0',
-      height: '64px',
+      height: '80px',
       background: 'linear-gradient(to bottom, #92400e, #78350f)',
-      borderTop: '4px solid #451a03',
+      borderTop: '5px solid #451a03',
       display: 'flex'
     },
     groundSegment: {
@@ -245,13 +243,13 @@ const FlappyBird = ({ onGameOver, userHighScore = 0 }) => {
     },
     score: {
       position: 'absolute',
-      top: '32px',
+      top: '40px',
       left: '50%',
       transform: 'translateX(-50%)',
-      fontSize: '60px',
+      fontSize: '72px',
       fontWeight: 'bold',
       color: 'white',
-      textShadow: '0 4px 6px rgba(0, 0, 0, 0.3)',
+      textShadow: '0 5px 8px rgba(0, 0, 0, 0.4)',
       zIndex: 10
     },
     overlay: {
@@ -264,75 +262,70 @@ const FlappyBird = ({ onGameOver, userHighScore = 0 }) => {
       backgroundColor: 'rgba(0, 0, 0, 0.4)'
     },
     title: {
-      fontSize: '48px',
+      fontSize: '64px',
       fontWeight: 'bold',
       color: 'white',
-      marginBottom: '16px',
-      textShadow: '0 4px 6px rgba(0, 0, 0, 0.5)'
+      marginBottom: '20px',
+      textShadow: '0 6px 10px rgba(0, 0, 0, 0.5)'
     },
     subtitle: {
-      fontSize: '20px',
+      fontSize: '28px',
       color: 'white',
-      marginBottom: '32px',
-      textShadow: '0 2px 4px rgba(0, 0, 0, 0.5)'
-    },
-    highScoreBox: {
-      fontSize: '18px',
-      color: 'white',
-      backgroundColor: 'rgba(0, 0, 0, 0.5)',
-      padding: '8px 16px',
-      borderRadius: '4px'
+      marginBottom: '40px',
+      textShadow: '0 3px 6px rgba(0, 0, 0, 0.5)'
     },
     gameOverBox: {
       backgroundColor: 'white',
-      borderRadius: '8px',
-      padding: '32px',
+      borderRadius: '12px',
+      padding: '48px 64px',
       boxShadow: '0 25px 50px -12px rgba(0, 0, 0, 0.5)',
       textAlign: 'center'
     },
     gameOverTitle: {
-      fontSize: '36px',
+      fontSize: '48px',
       fontWeight: 'bold',
       color: '#dc2626',
-      marginBottom: '16px'
+      marginBottom: '24px'
     },
     gameOverScore: {
-      fontSize: '24px',
+      fontSize: '32px',
       color: '#374151',
-      marginBottom: '8px'
+      marginBottom: '12px'
     },
     gameOverHighScore: {
-      fontSize: '20px',
+      fontSize: '24px',
       color: '#6b7280',
-      marginBottom: '24px'
+      marginBottom: '32px'
     },
     button: {
       backgroundColor: '#22c55e',
       color: 'white',
       fontWeight: 'bold',
-      padding: '12px 32px',
-      borderRadius: '8px',
+      padding: '16px 48px',
+      borderRadius: '10px',
       border: 'none',
       cursor: 'pointer',
-      fontSize: '16px',
-      boxShadow: '0 4px 6px rgba(0, 0, 0, 0.2)',
+      fontSize: '20px',
+      boxShadow: '0 6px 10px rgba(0, 0, 0, 0.2)',
       transition: 'background-color 0.2s'
     },
     instructions: {
-      marginTop: '16px',
+      marginTop: '24px',
       textAlign: 'center',
       color: '#374151',
       backgroundColor: 'white',
-      borderRadius: '8px',
-      padding: '16px',
-      boxShadow: '0 4px 6px rgba(0, 0, 0, 0.1)'
+      borderRadius: '10px',
+      padding: '20px 32px',
+      boxShadow: '0 4px 6px rgba(0, 0, 0, 0.1)',
+      maxWidth: `${GAME_WIDTH}px`
     },
     instructionsTitle: {
       fontWeight: '600',
-      marginBottom: '4px'
+      fontSize: '18px',
+      marginBottom: '6px'
     },
     instructionsText: {
-      fontSize: '14px',
+      fontSize: '15px',
       color: '#6b7280'
     }
   };
@@ -347,9 +340,11 @@ const FlappyBird = ({ onGameOver, userHighScore = 0 }) => {
           style={styles.gameArea}
         >
           {/* Background clouds */}
-          <div style={{...styles.cloud, top: '80px', left: '40px', width: '96px', height: '48px'}}></div>
-          <div style={{...styles.cloud, top: '160px', right: '80px', width: '128px', height: '56px', opacity: 0.5}}></div>
-          <div style={{...styles.cloud, top: '320px', left: '128px', width: '112px', height: '48px'}}></div>
+          <div style={{...styles.cloud, top: '80px', left: '100px', width: '120px', height: '60px'}}></div>
+          <div style={{...styles.cloud, top: '140px', right: '200px', width: '150px', height: '70px', opacity: 0.5}}></div>
+          <div style={{...styles.cloud, top: '280px', left: '350px', width: '130px', height: '60px'}}></div>
+          <div style={{...styles.cloud, top: '200px', right: '500px', width: '110px', height: '55px', opacity: 0.4}}></div>
+          <div style={{...styles.cloud, top: '360px', right: '150px', width: '140px', height: '65px'}}></div>
 
           {/* Bird */}
           <div
@@ -382,7 +377,7 @@ const FlappyBird = ({ onGameOver, userHighScore = 0 }) => {
                   height: `${pipe.height}px`
                 }}
               >
-                <div style={{...styles.pipeCap, bottom: '0', borderTop: '4px solid #15803d'}}></div>
+                <div style={{...styles.pipeCap, bottom: '0', borderTop: '5px solid #15803d'}}></div>
               </div>
               
               {/* Bottom pipe */}
@@ -395,14 +390,14 @@ const FlappyBird = ({ onGameOver, userHighScore = 0 }) => {
                   height: `${GAME_HEIGHT - pipe.height - PIPE_GAP}px`
                 }}
               >
-                <div style={{...styles.pipeCap, top: '0', borderBottom: '4px solid #15803d'}}></div>
+                <div style={{...styles.pipeCap, top: '0', borderBottom: '5px solid #15803d'}}></div>
               </div>
             </React.Fragment>
           ))}
 
           {/* Ground */}
           <div style={styles.ground}>
-            {[...Array(10)].map((_, i) => (
+            {[...Array(20)].map((_, i) => (
               <div key={i} style={styles.groundSegment}></div>
             ))}
           </div>
@@ -415,9 +410,6 @@ const FlappyBird = ({ onGameOver, userHighScore = 0 }) => {
             <div style={styles.overlay}>
               <h1 style={styles.title}>Flappy Bird</h1>
               <p style={styles.subtitle}>Click to Start!</p>
-              {/* <div style={styles.highScoreBox}>
-                High Score: {highScore}
-              </div> */}
             </div>
           )}
 

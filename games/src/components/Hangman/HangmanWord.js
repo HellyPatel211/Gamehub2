@@ -12,7 +12,7 @@ export default function HangmanWord({ wordToGuess, guessedLetters }) {
             marginBottom: '1em',
         }}>
             {wordToGuess.split("").map((letter,index) => (
-                <span key={index} style={{borderBottom: '.1em solid black',padding: '0 .1em'}}>
+                <span key={index} style={{borderBottom: '.1em solid black',padding: '0 .1em',color: 'white'}}>
                     <span style={{ visibility: guessedLetters.includes(letter) ? 'visible' : 'hidden' }}>{letter}</span>
                 </span>
             ))}
